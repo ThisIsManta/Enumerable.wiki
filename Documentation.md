@@ -400,7 +400,7 @@ One or more parameters were not valid
 
 ## equivalentTo()
 
-Returns `true` if and only if specified argument have the same member as current enumerable. Otherwise, `false`.
+**Returns** `true` if and only if specified argument have the same member as current enumerable. Otherwise, `false`.
 
 `(array)` or `(object)` or `(array-like)` or `(Enumerable)` is acceptable.  
 `(array, function)` or `(object, function)` or `(array-like, function)` or `(Enumerable, function)` is acceptable. Use specified function to determine whether member is the same or not.
@@ -419,7 +419,7 @@ Returns `true` if and only if specified argument have the same member as current
 
 ## indexOf()
 
-Returns a zero-based index of a matched member. Iterates from minimum index to maximum index. Returns -1 if there is not matched member.
+**Returns** a zero-based index of a matched member. Iterates from minimum index to maximum index. Returns -1 if there is not matched member.
 
 `(function)` Use specified function to determine whether a member is match or not.  
 `(function, number)` Use specified function to determine whether a member is match or not and use specified number as a start index.
@@ -432,7 +432,7 @@ Returns a zero-based index of a matched member. Iterates from minimum index to m
 
 ## lastIndexOf()
 
-Returns a zero-based index of a matched member. Iterates from maximum index to minimum index. Returns -1 if there is not matched member.
+**Returns** a zero-based index of a matched member. Iterates from maximum index to minimum index. Returns -1 if there is not matched member.
 
 `(function)` Use specified function to determine whether a member is match or not.  
 `(function, number)` Use specified function to determine whether a member is match or not and use specified number as a start index. Be careful of this option since a start index has different meaning to `String.lastIndexOf()`.
@@ -445,13 +445,13 @@ Returns a zero-based index of a matched member. Iterates from maximum index to m
 
 ## contains()
 
-Returns `true` if and only if found one or more matched member. Otherwise, `false`.
+**Returns** `true` if and only if found one or more matched member. Otherwise, `false`.
 
 In case of parameter patterns and usage examples, see `indexOf()`.
 
 ## find()
 
-Returns a matched member or `null`. Just like `where()` but this will always return a member or null, not enumerable.
+**Returns** a matched member or `null`. Just like `where()` but this will always return a member or null, not enumerable.
 
 `(string, anything)` Use specified string as a name projector and use the second argument to determine whether the value is the same or not.
 
@@ -465,7 +465,7 @@ Note that `find()` do the similar thing to `firstOrNull()` but they just have di
 
 ## first()
 
-Returns a matched member or throw an exception. Iterates from minimum index to maximum index. If an enumerable has no member or cannot find any matched member, throw an exception.
+**Returns** a matched member or throw an exception. Iterates from minimum index to maximum index. If an enumerable has no member or cannot find any matched member, throw an exception.
 
 `()` Use the first member and return it.  
 `(function)` Use specified function to determine whether a member is match or not.  
@@ -535,7 +535,7 @@ Just like `first()` but will return `null` if and only if found more than one ma
 
 ## distinct()
 
-Returns a new enumerable that individual member appears only once.
+**Returns** a new enumerable that individual member appears only once.
 
 `()` Use member value to determine duplication.  
 `(string)` Use specified string as a name projector to determine duplication.  
@@ -554,7 +554,7 @@ Note that `undefined` and `null` will be treated as the same thing.
 
 ## replace()
 
-Returns a new enumerable that zero or more members are replaced with a specified member for a specified time.
+**Returns** a new enumerable that zero or more members are replaced with a specified member for a specified time.
 
 `(anything, anything)` Use the first specified parameter and replace all identical members with the second specified parameter.  
 `(function, anything)` Use the output of the specified function and replace all identical members with the second specified parameter.  
@@ -569,7 +569,7 @@ Returns a new enumerable that zero or more members are replaced with a specified
 
 ## add()
 
-Returns the current enumerable that has a member added.
+**Returns** the current enumerable that has a member added.
 
 `(anything)` Use the first specified parameter and add it to the rightmost index of the enumerable.  
 `(anything, number)` Use the first specified parameter and use the specified number as a zero-based index to be placed.
@@ -587,7 +587,7 @@ Note that an index is zero-based.
 
 ## addRange()
 
-Returns the current enumerable that has one or more members added.
+**Returns** the current enumerable that has one or more members added.
 
 `(array-like)` Use the first specified parameter and add it to the current enumerable on the rightmost.  
 `(array-like, number)` Use the first specified parameter and add it to the current enumerable starting at the specified number.
@@ -608,7 +608,7 @@ Note that an index is zero-based.
 
 ## remove()
 
-Returns the current enumerable that has zero or more members removed.
+**Returns** the current enumerable that has zero or more members removed.
 
 `(anything)` Use the specified parameter and remove the first identical member only once.
 `(anything, number)` Use the specified parameter and remove the first identical member only once starting at the specified number.
@@ -622,32 +622,29 @@ Returns the current enumerable that has zero or more members removed.
     new Enumerable([1, 2, 3, 2]).remove(2, 3).toArray();
     // This returns [1, 3, 2]
 
-Note that an index is zero-based.
-
 ## removeAt()
 
 ## removeRange()
 
-union
+## union()
 
-intersect
+## intersect()
 
-difference
+## difference()
 
-reverse
+## reverse()
 
+## sort()
 
-sort
+## sortBy()
 
-sortBy
+## groupBy()
 
-groupBy
+## joinBy()
 
-joinBy
+## count()
 
-count
-
-countBy
+## countBy()
 
 ## min()
 
