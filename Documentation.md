@@ -100,7 +100,7 @@ Set the context of function for further use by putting a context object as the l
     console.log(a === e.toImmutableArray()) // true
 
 **Sees**  
-[[toArray()|Documentation#toArray]]
+[[toArray()|Documentation#toarray]]
 
 ## toString()
 
@@ -157,7 +157,7 @@ One or more parameters were not valid.
 **Accepts** no parameter.
 
 **Sees**  
-[[toImmutableArray()|Documentation#toImmutableArray]]
+[[toImmutableArray()|Documentation#toimmutablearray]]
 
     var e = new Enumerable([1, 2, 3]);
     var z = e.clone();
@@ -192,8 +192,8 @@ One or more parameters were not valid.
 ## select()
 
 **Sees**
-[[selectAll()|Documentation#selectAll]], in case of passing only one parameter
-[[selectSome()|Documentation#selectSome]], in case of passing two parameters
+[[selectAll()|Documentation#selectall]], in case of passing only one parameter
+[[selectSome()|Documentation#selectsome]], in case of passing two parameters
 
 ## selectAll()
 
