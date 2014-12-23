@@ -15,7 +15,7 @@ Create an enumerable by given an array.
 Create an enumerable by given a plain object or an array-like object. Technically, this will create new array containing `name` and `value` object by default but you can change it by passing additional argument(s) to the constructor.
 
     new Enumerable({ x: 0, y: true, z: 'www' });
-    // This internally creates [`[{ name: 'x', value: 0 }, { name: 'y', value: true }, { name: 'z', value: 'www' }]`
+    // This internally creates [{ name: 'x', value: 0 }, { name: 'y', value: true }, { name: 'z', value: 'www' }]
     
     new Enumerable({ 0: 'aaa', 1: 'bbb', length: 2 });
     // This internally creates [{ name: '0', value: 'aaa' }, { name: '1', value: 'bbb' }]
@@ -155,12 +155,12 @@ Note that `where` and most of methods will put **member** and its zero-based **i
 
 ## select()
 
-See `selectAll()` if you put only one argument.  
-See `selectSome()` if you put two arguments.
+In case of passing only one parameter you, see `selectAll()`.
+In case of passing two parameters you, see `selectSome()`.
 
 ## selectAll()
 
-Returns a copy of enumerable and manipulates all members.
+Returns a new enumerable that has all members manipulated.
 
 `(function)` Use specified function to manipulate member one by one.  
 `(string)` Use specified string as a name projector.
@@ -173,7 +173,7 @@ Returns a copy of enumerable and manipulates all members.
 
 ## selectSome()
 
-Returns a copy of enumerable and manipulates some members depend on the given constraint.
+Returns a new enumerable that has zero or more members manipulated.
 
 `(function, function)` Use the first function to determine whether a member is chosen or not and use the second function to manipulate chosen members one by one.  
 `(function, string)` Use specified function to determine whether a member is chosen or not and use specified string as a name projector.  
@@ -213,7 +213,7 @@ Iterates on current enumerable and returns it.
 
 ## take()
 
-Returns new enumerable with all or some of members. Always iterate on members from minimum index to maximum index. Just like `where()` but `take()` will stop iteration as soon as the constraint is false-like.
+Returns a new enumerable with all or some of members. Always iterate on members from minimum index to maximum index. Just like `where()` but `take()` will stop iteration as soon as the constraint is false-like.
 
 `(function)` Use specified function to determine whether a member must be in the new enumerable or not.  
 `(number)` Use specified number to determine the length of taken member.  
@@ -238,7 +238,7 @@ Note that all indexes are zero-based.
 
 ## skip()
 
-Returns new enumerable with all or some of members. Just like `take()` but the other way around.
+Returns a new enumerable with all or some of members. Just like `take()` but the other way around.
 
 `(function)` Use specified function to determine whether a member must not be in the new enumerable or not.  
 `(number)` Use specified number to determine the length of skipped member.  
@@ -261,7 +261,7 @@ Returns new enumerable with all or some of members. Just like `take()` but the o
 
 ## flatten()
 
-Returns new enumerable which contains members of arrays inside current enumerable.
+Returns a new enumerable which contains members of arrays inside current enumerable.
 
 `()` Use shallow operation.  
 `(boolean)` Use specified boolean to determine whether to perform shallow operation or recursive operation. True-like for recursive operation.
@@ -277,7 +277,7 @@ Returns new enumerable which contains members of arrays inside current enumerabl
 
 ## any()
 
-Returns true if and only if at least one member is match the constraint.
+Returns `true` if and only if at least one member is match the constraint.
 
 `()` Use the length of current enumerable to determine the constraint. If there is one or more members, returns true.  
 `(function)` Use specified function to determine the constraint.  
@@ -300,7 +300,7 @@ Returns true if and only if at least one member is match the constraint.
 
 ## all()
 
-Returns true if and only if all members are match the constraint.
+Returns `true` if and only if all members are match the constraint.
 
 `(function)` Use specified function to determine the constraint.  
 `(anything)` Use specified parameter to determine whether any member is exactly the same as it.
@@ -468,10 +468,10 @@ Just like `first()` but will return `null` if and only if found more than one ma
 
 ## distinct()
 
-Returns new enumerable without duplicate members.
+Returns a new enumerable that individual member appears only once.
 
-`()` Use member value to determine duplication.
-`(string)` Use specified string as a name projector to determine duplication.
+`()` Use member value to determine duplication.  
+`(string)` Use specified string as a name projector to determine duplication.  
 `(function)` Use specified function to determine duplication.
 
     new Enumerable([1, 2, 2, 1, 3, 2]).distinct().toArray();
@@ -486,3 +486,73 @@ Returns new enumerable without duplicate members.
 Note that `undefined` and `null` will be treated as the same thing.
 
 ## replace()
+
+Returns a new enumerable that zero or more members are replaced with a specified member for a specified time.
+
+`(anything, anything)` Use the first specified parameter and replace all identical members with the second specified parameter.  
+`(function, anything)` Use the output of the specified function and replace all identical members with the second specified parameter.  
+`(anything, anything, number)` Use the first specified parameter and replace all identical members with the second specified parameter only a specified number of time.  
+`(function, anything, number)` Use the output of the specified function and replace all identical members with the second specified parameter only a specified number of time.
+
+    new Enumerable([1, 2, 2, 1, 3, 2]).replace(2, 4).toArray();
+    // This returns [1, 4, 4, 1, 3, 4]
+    
+    new Enumerable([1, 2, 2, 1, 3, 2]).replace(2, 4, 1).toArray();
+    // This returns [1, 4, 2, 1, 3, 2]
+
+## add()
+
+Returns the current enumerable that has a member added.
+
+`(anything)` Use the first specified parameter and add it to the rightmost index of the enumerable.  
+`(anything, number)` Use the first specified parameter and use the specified number as a zero-based index to be placed.
+
+    new Enumerable([1, 2, 3]).add(4).toArray();
+    // This returns [1, 2, 3, 4]
+    
+    new Enumerable([1, 2, 3]).add(4, 0).toArray();
+    // This returns [4, 1, 2, 3]
+    
+    new Enumerable([1, 2, 3]).add(4, 4).toArray();
+    // This throw an exception
+
+Note that an index is zero-based.
+
+## addRange()
+
+Returns the current enumerable that has one or more members added.
+
+`(array-like)` Use the first specified parameter and add it to the current enumerable on the rightmost.  
+`(array-like, number)` Use the first specified parameter and add it to the current enumerable starting at the specified number.
+
+    new Enumerable([1, 2, 3]).addRange([4, 5]).toArray();
+    // This returns [1, 2, 3, 4, 5]
+    
+    new Enumerable([1, 2, 3]).add([4, 5], 0).toArray();
+    // This returns [4, 5, 1, 2, 3]
+    
+    new Enumerable([1, 2, 3]).add([4, 5] 4).toArray();
+    // This throw an exception
+    
+    new Enumerable([1, 2, 3]).add(6).toArray();
+    // This throw an exception
+
+Note that an index is zero-based.
+
+## remove()
+
+Returns the current enumerable that has zero or more members removed.
+
+`(anything)` Use the specified parameter and remove the first identical member only once.
+`(anything, number)` Use the specified parameter and remove the first identical member only once starting at the specified number.
+
+    new Enumerable([1, 2, 3]).remove(1).toArray();
+    // This returns [2, 3]
+    
+    new Enumerable([1, 2, 3]).remove(4).toArray();
+    // This returns [1, 2, 3]
+    
+    new Enumerable([1, 2, 3, 2]).remove(2, 3).toArray();
+    // This returns [1, 3, 2]
+
+Note that an index is zero-based.
