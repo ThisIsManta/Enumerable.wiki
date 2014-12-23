@@ -1,26 +1,15 @@
+# Methods
 
-## avg()
+## toArray()
 
-**Returns** a numeric value of members divided by the length.
+**Returns** an array of the current enumerable.
 
-**Accepts**  
-`()`  
-`(string)` as a name projector.  
-`(function)` as a value generator.
 
-**Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
 
-**See**  
-[[Documentation/#avg|sum()]]  
-`count()`
-
-    new Enumerable([1, 2, 3]).avg();
-    // This returns 2
+    new Enumerable([1, 2, 3]).toArray();
+    // This returns [1, 2, 3]
     
-    new Enumerable([{ tall: 150 }, { tall: 160 }, { tall: 170 }]).avg('tall');
-    // This returns 160
-    
-    new Enumerable([{ tall: 150 }, { tall: 160 }, { tall: 170 }]).avg(function (current) { return current.tall; });
-    // This returns 160
+    var e = new Enumerable([4, 5, 6]);
+    var a = e.toArray();
+    a.pop(); // This returns 6
+    e.toArray(); // This returns [4, 5]
