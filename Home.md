@@ -1,4 +1,4 @@
 Enumerable is a JavaScript library provides useful and handy query functions.
 
-**Sees**
+**Sees**  
 [[Documentation|Documentation]]
