@@ -786,7 +786,7 @@ One or more parameters were not valid.
 
 ## define()
 
-**Returns** the current enumerable and attaches a user-defined function to all enumerable globally. If a function name was already existed, it would override a predefined function.
+**Returns** nothing but attaches a user-defined function to all enumerable globally. If a function name was already existed, it would be overridden an existing function.
 
 Calling `this` inside the specified function will give you the current enumerable.
 
@@ -801,7 +801,7 @@ Following is internal variables you should know:
 **Throws**  
 One or more parameters were not valid.
 
-    new Enumerable([1, 2, 3]).define('increase', function (amount) {
+    Enumerable.define('increase', function (amount) {
         for (var index = 0; index < this._a.length; index--) {
             this._a[index] += amount;
         }
