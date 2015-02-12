@@ -781,7 +781,7 @@ One or more parameters were not valid.
     new Enumerable([1, undefined, null, 2, '', '    ', NaN, Infinity, 3]).norm().toArray();
     // This returns [1, 2, 3]
     
-    new Enumerable([{ tall: 150 }, { tall: 160 }, { tall: null }, { tall: 170 }]).norm().toArray();
+    new Enumerable([{ tall: 150 }, { tall: 160 }, { tall: null }, { tall: 170 }]).norm('tall').toArray();
     // This returns [{ tall: 150 }, { tall: 160 }, { tall: 170 }]
 
 ## define()
