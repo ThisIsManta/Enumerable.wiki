@@ -193,7 +193,7 @@ One or more parameters were not valid.
 
 **Sees**
 [[selectAll()|Documentation#selectall]], in case of passing only one parameter
-[[selectSome()|Documentation#selectsome]], in case of passing two parameters
+[[selectSome()|Documentation#selectsome]], in case of passing two or more parameters
 
 ## selectAll()
 
