@@ -34,13 +34,16 @@ By putting `true` as the last argument to include all functions and private prop
     new Enumerable({ _p: true, f: function () { }, 0: 'aaa', length: 1 }, true);
     // This internally creates [{ name: '_p', value: true }, { name: 'f', value: function () { } }, { name: '0', value: 'aaa' }]
 
-Create a new enumerable by giving a string.
+Create a new enumerable by giving a string and an optional separator.
 
     new Enumerable('a book');
     // This internally creates ['a', ' ', 'b', 'o', 'o', 'k']
     
     new Enumerable('a book', ' ');
     // This internally creates ['a', 'book']
+	
+    new Enumerable('a book, a duck', /\, | |\,/g);
+    // This internally creates ['a', 'book', 'a', 'duck']
 
 Create a new enumerable by specify a length and a value for all members.
 
@@ -111,7 +114,7 @@ Set the context of function for further use by putting a context object as the l
 `(string)` as a separator.
 
 **Throws**  
-One or more parameters were not valid.
+one or more parameters were not valid.
 
     new Enumerable(['La', 'Da' 'Dee']).toString();
     // This returns 'LaDaDee'
@@ -133,7 +136,7 @@ One or more parameters were not valid.
 `(function, string)` as a name generator and a value projector respectively.
 
 **Throws**  
-One or more parameters were not valid.
+one or more parameters were not valid.
 
     new Enumerable(['a', 'book']).toObject();
     // This returns { "0": 'a', "1": 'book' }
@@ -149,6 +152,20 @@ One or more parameters were not valid.
     
     new Enumerable(['a', 'book']).toObject(function (x) { return x.length; }, function (x) { return x.toUpperCase(); });
     // This returns { "1": 'A', "4": 'BOOK' }
+
+## peekAt()
+
+**Returns** a member at specified index.
+
+**Accepts**  
+`(number)` as a zero-based index.
+
+**Throws**  
+an index was out of range
+one or more parameters were not valid  
+
+    new Enumerable(['La', 'Da', 'Dee']).peekAt(1);
+    // This returns 'Da'
 
 ## clone()
 
@@ -170,7 +187,7 @@ One or more parameters were not valid.
 
 ## where()
 
-**Returns** a new enumerable where all members match the specified constraint.
+**Returns** the new enumerable where all members match the specified constraint.
 
 **Accepts**  
 `(function)` as a boolean generator.  
@@ -178,7 +195,7 @@ One or more parameters were not valid.
 `(string, anything)` as a name projector and value respectively.
 
 **Throws**  
-One or more parameters were not valid.
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).where(function (x, i) { return x >= 2; }).toArray();
     // This returns [2, 3]
@@ -191,21 +208,21 @@ One or more parameters were not valid.
 
 ## select()
 
-**Sees**
-[[selectAll()|Documentation#selectall]], in case of passing only one parameter
-[[selectSome()|Documentation#selectsome]], in case of passing two or more parameters
+**Sees**  
+[[selectAll()|Documentation#selectall]], in case of passing only one parameter.  
+[[selectAny()|Documentation#selectany]], in case of passing two or more parameters.
 
 ## selectAll()
 
-**Returns** a new enumerable that has all members manipulated.
+**Returns** the new enumerable that has all members manipulated.
 
 **Accepts**  
 `(string)` as a name projector.  
 `(function)` as a value generator.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
     new Enumerable(['Bob', 'Jeremy', 'Maximilian']).selectAll('length').toArray();
     // This returns [3, 6, 10]
@@ -213,9 +230,9 @@ One or more parameters were not valid.
     new Enumerable([1, 2, 3]).selectAll(function (x, i) { return x + i; }).toArray();
     // This returns [1, 3, 5]
 
-## selectSome()
+## selectAny()
 
-**Returns** a new enumerable that has zero or more members manipulated.
+**Returns** the new enumerable that has zero or more members manipulated.
 
 **Accepts**  
 `(function, function)` as a boolean generator and a value generator respectively.  
@@ -226,25 +243,25 @@ One or more parameters were not valid.
 `(string, anything, string)` as a name projector, a target value and a name projector for value generation respectively.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
-    new Enumerable([1, 2, 3]).selectSome(function (x, i) { return x > 2; }, function (x, i) { return x + i; }).toArray();
+    new Enumerable([1, 2, 3]).selectAny(function (x, i) { return x > 2; }, function (x, i) { return x + i; }).toArray();
     // This returns [5] because of 3 + 2
 
-    new Enumerable(['Bob', 'Jeremy', 'Maximilian']).selectSome(function (x, i) { return x.indexOf('M') === 0; }, 'length').toArray();
+    new Enumerable(['Bob', 'Jeremy', 'Maximilian']).selectAny(function (x, i) { return x.indexOf('M') === 0; }, 'length').toArray();
     // This returns [10]
     
-    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectSome({ job: 'Singer' }, function (x, i) { return x.name; }).toArray();
+    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectAny({ job: 'Singer' }, function (x, i) { return x.name; }).toArray();
     // This returns ['Bob', 'Max']
     
-    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectSome({ job: 'Singer' }, 'name').toArray();
+    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectAny({ job: 'Singer' }, 'name').toArray();
     // This returns ['Bob', 'Max']
     
-    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectSome('job', 'Singer', function (x, i) { return x.name; }).toArray();
+    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectAny('job', 'Singer', function (x, i) { return x.name; }).toArray();
     // This returns ['Bob', 'Max']
     
-    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectSome('job', 'Singer', 'name').toArray();
+    new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).selectAny('job', 'Singer', 'name').toArray();
     // This returns ['Bob', 'Max']
 
 ## invoke()
@@ -255,7 +272,7 @@ One or more parameters were not valid.
 `(function)` as an iterator.
 
 **Throws**  
-One or more parameters were not valid
+one or more parameters were not valid
 
     var a = 0;
     new Enumerable([1, 2, 3]).invoke(function (x, i) { a += x; }).toArray();
@@ -264,7 +281,7 @@ One or more parameters were not valid
 
 ## take()
 
-**Returns** a new enumerable with all or some of members. Always iterate on members from minimum index to maximum index. Just like `where()` but `take()` will stop iteration as soon as the constraint is false-like.
+**Returns** the new enumerable with all or some of members. Always iterate on members from minimum index to maximum index. Just like `where()` but `take()` will stop iteration as soon as the constraint is false-like.
 
 **Accepts**  
 `(function)` as a boolean generator.  
@@ -272,10 +289,10 @@ One or more parameters were not valid
 `(number, number)` as a start zero-based index and a stop zero-based index of taken member respectively. This is just like `String.substring()`.
 
 **Throws**  
-A start index was out of range.  
-A stop index was out of range.  
-A start index was greater than stop index.  
-One or more parameters were not valid.
+a start index was out of range.  
+a stop index was out of range.  
+a start index was greater than stop index.  
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).take(function (x, i) { return x <= 2; }).toArray();
     // This returns [1, 2]
@@ -294,7 +311,7 @@ One or more parameters were not valid.
 
 ## skip()
 
-**Returns** a new enumerable with all or some of members. This is just like `take()` but the other way around.
+**Returns** the new enumerable with all or some of members. This is just like `take()` but the other way around.
 
 **Accepts**  
 `(function)` as a boolean generator.  
@@ -302,10 +319,10 @@ One or more parameters were not valid.
 `(number, number)` as a start zero-based index and a stop zero-based index of skipped member respectively.
 
 **Throws**  
-A start index was out of range.  
-A stop index was out of range.  
-A start index was greater than stop index.  
-One or more parameters were not valid.
+a start index was out of range.  
+a stop index was out of range.  
+a start index was greater than stop index.  
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).skip(function (x, i) { return x <= 2; }).toArray();
     // This returns [3]
@@ -324,11 +341,11 @@ One or more parameters were not valid.
 
 ## flatten()
 
-**Returns** a new enumerable that contains members of arrays inside the current enumerable.
+**Returns** the new enumerable that contains members of arrays inside the current enumerable.
 
 **Accepts**  
 `()`. This performs a _shallow_ operation.  
-`(boolean)` as a deep operation flag. `true`-like for _deep_ operation. Otherwise, _shallow_ operation.
+`(boolean)` as a shallow/deep operation flag. `true`-like for _deep_ operation. Otherwise, _shallow_ operation.
 
     new Enumerable([[1, 2], [3], [4, [5]]).flatten().toArray();
     // This returns [1, 2, 3, 4, [5]]
@@ -344,9 +361,9 @@ One or more parameters were not valid.
 **Returns** `true` if and only if one or more members are match the constraint. Otherwise, `false`.
 
 **Accepts**  
-`()`. The constraint is: are there one or more members inside the current enumerable?.  
+`()`. This will return `true` if there are one or more members inside the current enumerable. Otherwise, `false`.  
 `(function)` as a boolean generator.  
-`(anything)` as a target value.
+`(anything)` as a target member.
 
     new Enumerable().any();
     // This returns false
@@ -369,10 +386,10 @@ One or more parameters were not valid.
 
 **Accepts**  
 `(function)` as a boolean generator.  
-`(anything)` as a target value.
+`(anything)` as a target member.
 
 **Throws**  
-One or more parameters were not valid
+one or more parameters were not valid
 
     new Enumerable([1, 2, 3]).all(function (x, i) { return typeof x === 'number'; });
     // This returns true
@@ -387,7 +404,8 @@ One or more parameters were not valid
 
 **Returns** `true` if and only if specified argument is a subset of current enumerable. Otherwise, `false`.
 
-**Accepts** `(array)` or `(object)` or `(array-like)` or `(Enumerable)`.
+**Accepts**  
+`(array-like)` as a target members.
 
     new Enumerable([1, 2, 3]).subsetOf([1, 3]);
     // This returns true
@@ -402,8 +420,12 @@ One or more parameters were not valid
 
 **Returns** `true` if and only if specified argument have the same member as current enumerable. Otherwise, `false`.
 
-`(array)` or `(object)` or `(array-like)` or `(Enumerable)` is acceptable.  
-`(array, function)` or `(object, function)` or `(array-like, function)` or `(Enumerable, function)` is acceptable. Use specified function to determine whether member is the same or not.
+**Accepts**  
+`(array-like)` as a target members.  
+`(array-like, function)` as a target members and an equality boolean generator.
+
+**Throws**  
+one or more parameters were not valid
 
     new Enumerable([1, 2, 3]).equivalentTo([1, 3]);
     // This returns false
@@ -414,15 +436,22 @@ One or more parameters were not valid
     new Enumerable([1, 2, 3]).equivalentTo([3, 1, 2]);
     // This returns true
     
-    new Enumerable([1, 2, 3]).equivalentTo([6, 4, 5], function (x, y) { return x === y - 3; });
+    new Enumerable([1, 2, 3]).equivalentTo([2, 4, 6], function (x, y) { return x * 2 === y; });
     // This returns true
 
 ## indexOf()
 
 **Returns** a zero-based index of a matched member. Iterates from minimum index to maximum index. Returns -1 if there is not matched member.
 
-`(function)` Use specified function to determine whether a member is match or not.  
-`(function, number)` Use specified function to determine whether a member is match or not and use specified number as a start index.
+**Accepts**  
+`(function)` as a boolean generator.  
+`(function, number)` as a boolean generator and a start zero-based index.  
+`(anything)` as a target member.  
+`(anything, number)` as a target member and a start zero-based index.
+
+**Throws**  
+an index was out of range  
+one or more parameters were not valid
 
     new Enumerable([1, 2, 3]).indexOf(function (x, i) { return x === 2; });
     // This returns 1
@@ -434,8 +463,15 @@ One or more parameters were not valid
 
 **Returns** a zero-based index of a matched member. Iterates from maximum index to minimum index. Returns -1 if there is not matched member.
 
-`(function)` Use specified function to determine whether a member is match or not.  
-`(function, number)` Use specified function to determine whether a member is match or not and use specified number as a start index. Be careful of this option since a start index has different meaning to `String.lastIndexOf()`.
+**Accepts**  
+`(function)` as a boolean generator.  
+`(function, number)` as a boolean generator and a start zero-based index. This start index is _different_ from `String.lastIndexOf()`.  
+`(anything)` as a target member.  
+`(anything, number)` as a target member and a start zero-based index. This start index is _different_ from `String.lastIndexOf()`.
+
+**Throws**  
+an index was out of range  
+one or more parameters were not valid
 
     new Enumerable([1, 2, 3]).lastIndexOf(function (x, i) { return x === 2; });
     // This returns 1
@@ -445,15 +481,20 @@ One or more parameters were not valid
 
 ## contains()
 
-**Returns** `true` if and only if found one or more matched member. Otherwise, `false`.
+**Returns** `true` if and only if found one or more specified member. Otherwise, `false`.
 
-In case of parameter patterns and usage examples, see `indexOf()`.
+**Sees**  
+[[indexOf()|Documentation#indexof]]
 
 ## find()
 
-**Returns** a matched member or `null`. Just like `where()` but this will always return a member or null, not enumerable.
+**Returns** a matched member or `null`. Just like `where()` but this will always return a member or null, not an enumerable. This is very similar to `firstOrNull()` but it just accepts different pattern of parameters.
 
-`(string, anything)` Use specified string as a name projector and use the second argument to determine whether the value is the same or not.
+**Accepts**  
+`(string, anything)` as a name projector and a target value.
+
+**Throws**  
+one or more parameters were not valid
 
     new Enumerable(['Bob', 'Jeremy', 'Maximilian']).find('length', 5);
     // This returns 'Jeremy'
@@ -461,15 +502,22 @@ In case of parameter patterns and usage examples, see `indexOf()`.
     new Enumerable(['Bob', 'Jeremy', 'Maximilian']).find('length', 7);
     // This returns null
 
-Note that `find()` do the similar thing to `firstOrNull()` but they just have different parameter patterns.
+**Sees**  
+[[firstOrNull()|Documentation#firstornull]]
 
 ## first()
 
 **Returns** a matched member or throw an exception. Iterates from minimum index to maximum index. If an enumerable has no member or cannot find any matched member, throw an exception.
 
-`()` Use the first member and return it.  
-`(function)` Use specified function to determine whether a member is match or not.  
-`(function, number)` Use specified function to determine whether a member is match or not and use specified number as a start index.
+**Accepts**  
+`()`.  
+`(function)` as a boolean generator.  
+`(function, number)` as a boolean generator and a start zero-based index.
+
+**Throws**  
+an array was empty  
+no element was matched  
+one or more parameters were not valid
 
     new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).first(function (x, i) { return x.job === 'Singer'; });
     // This returns { name: 'Bob', job: 'Singer' }
@@ -489,7 +537,7 @@ Just like `first()` but will return `null` instead of throwing an exception.
 
 ## last()
 
-Just like `first()` but iterate from maximum index to minimum index.
+Just like `first()` but iterate from the rightmost index to the zeroth index.
 
     new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).last(function (x, i) { return x.job === 'Singer'; });
     // This returns { name: 'Max', job: 'Singer' }
@@ -499,7 +547,7 @@ Just like `first()` but iterate from maximum index to minimum index.
 
 ## lastOrNull()
 
-Just like `firstOrNull()` but iterate from maximum index to minimum index.
+Just like `firstOrNull()` but iterate from rightmost index to the zeroth index.
 
     new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).last(function (x, i) { return x.job === 'Singer'; });
     // This returns { name: 'Max', job: 'Singer' }
@@ -510,6 +558,13 @@ Just like `firstOrNull()` but iterate from maximum index to minimum index.
 ## single()
 
 Just like `first()` but will throw an exception if and only if found more than one matched member.
+
+**Throws**  
+an array was empty  
+an array was contained more than one element  
+no element was matched  
+more than one element were matched  
+one or more parameters were not valid
 
     new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).last(function (x, i) { return x.job === 'Singer'; });
     // This throw an exception
@@ -524,6 +579,9 @@ Just like `first()` but will throw an exception if and only if found more than o
 
 Just like `first()` but will return `null` if and only if found more than one matched member.
 
+**Throws**  
+one or more parameters were not valid
+
     new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).last(function (x, i) { return x.job === 'Singer'; });
     // This returns null
     
@@ -535,11 +593,15 @@ Just like `first()` but will return `null` if and only if found more than one ma
 
 ## distinct()
 
-**Returns** a new enumerable that individual member appears only once.
+**Returns** the new enumerable that an individual member appears only once. `undefined` and `null` will be treated the same way.
 
-`()` Use member value to determine duplication.  
-`(string)` Use specified string as a name projector to determine duplication.  
-`(function)` Use specified function to determine duplication.
+**Accepts**  
+`()`.  
+`(string)` as a name projector.  
+`(function)` as a name generator.
+
+**Throws**  
+one or more parameters were not valid
 
     new Enumerable([1, 2, 2, 1, 3, 2]).distinct().toArray();
     // This returns [1, 2, 3]
@@ -550,16 +612,18 @@ Just like `first()` but will return `null` if and only if found more than one ma
     new Enumerable([{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }, { name: 'Max', job: 'Singer' }]).distinct(function (x, i) { return x.job; }).toArray();
     // This returns [{ name: 'Bob', job: 'Singer' }, { name: 'Jim', job: 'Composer' }]
 
-Note that `undefined` and `null` will be treated as the same thing.
-
 ## replace()
 
 **Returns** a new enumerable that zero or more members are replaced with a specified member for a specified time.
 
-`(anything, anything)` Use the first specified parameter and replace all identical members with the second specified parameter.  
-`(function, anything)` Use the output of the specified function and replace all identical members with the second specified parameter.  
-`(anything, anything, number)` Use the first specified parameter and replace all identical members with the second specified parameter only a specified number of time.  
-`(function, anything, number)` Use the output of the specified function and replace all identical members with the second specified parameter only a specified number of time.
+*Accepts**  
+`(anything, anything)` as a target member and a replacement.  
+`(function, anything)` as a value generator and a replacement.  
+`(anything, anything, number)` as a target member, a replacement and a number of replacing operation.  
+`(function, anything, number)` as a value generator, a replacement and a number of replacing operation.
+
+**Throws**  
+one or more parameters were not valid
 
     new Enumerable([1, 2, 2, 1, 3, 2]).replace(2, 4).toArray();
     // This returns [1, 4, 4, 1, 3, 4]
@@ -571,8 +635,12 @@ Note that `undefined` and `null` will be treated as the same thing.
 
 **Returns** the current enumerable that has a member added.
 
-`(anything)` Use the first specified parameter and add it to the rightmost index of the enumerable.  
-`(anything, number)` Use the first specified parameter and use the specified number as a zero-based index to be placed.
+*Accepts**  
+`(anything)` as an adding member.  
+`(anything, number)` as an adding member and its zero-based index.
+
+**Throws**  
+an index was out of range
 
     new Enumerable([1, 2, 3]).add(4).toArray();
     // This returns [1, 2, 3, 4]
@@ -583,14 +651,16 @@ Note that `undefined` and `null` will be treated as the same thing.
     new Enumerable([1, 2, 3]).add(4, 4).toArray();
     // This throw an exception
 
-Note that an index is zero-based.
-
 ## addRange()
 
 **Returns** the current enumerable that has one or more members added.
 
-`(array-like)` Use the first specified parameter and add it to the current enumerable on the rightmost.  
-`(array-like, number)` Use the first specified parameter and add it to the current enumerable starting at the specified number.
+*Accepts**  
+`(array-like)` as adding members.  
+`(array-like, number)` as adding members and a start zero-based index.
+
+**Throws**  
+an index was out of range
 
     new Enumerable([1, 2, 3]).addRange([4, 5]).toArray();
     // This returns [1, 2, 3, 4, 5]
@@ -604,14 +674,16 @@ Note that an index is zero-based.
     new Enumerable([1, 2, 3]).add(6).toArray();
     // This throw an exception
 
-Note that an index is zero-based.
-
 ## remove()
 
-**Returns** the current enumerable that has zero or more members removed.
+**Returns** the current enumerable that has zero or one member removed.
 
-`(anything)` Use the specified parameter and remove the first identical member only once.
-`(anything, number)` Use the specified parameter and remove the first identical member only once starting at the specified number.
+**Accepts**  
+`(anything)` as a removing member.
+`(anything, number)` as a removing member and a start zero-based index.
+
+**Throws**  
+one or more parameters were not valid
 
     new Enumerable([1, 2, 3]).remove(1).toArray();
     // This returns [2, 3]
@@ -624,19 +696,158 @@ Note that an index is zero-based.
 
 ## removeAt()
 
+**Returns** the current enumerable that has a member at specified index removed.
+
+**Accepts**  
+`(number)` as a zero-based index.
+
+**Throws**  
+an index was out of range
+one or more parameters were not valid
+
+    new Enumerable([1, 2, 3]).removeAt(1).toArray();
+    // This returns [1, 3]
+
 ## removeRange()
+
+**Returns** the current enumerable that has zero or more members which present in specified array-like removed.
+
+**Accepts**  
+`(array-like)` as removing members.
+
+**Throws**  
+a parameter was not enumerable
+
+    new Enumerable([1, 2, 3]).removeRange([1]).toArray();
+    // This returns [2, 3]
+    
+    new Enumerable([1, 2, 3]).removeRange([4]).toArray();
+    // This returns [1, 2, 3]
+    
+    new Enumerable([1, 2, 3, 2]).removeRange([2, 3]).toArray();
+    // This returns [1, 2]
+
+## removeAll()
+
+**Returns** the current enumerable that has zero or more members removed. If you pass nothing, this will clear up all member inside the current enumerable.
+
+**Accepts**  
+`()`.  
+`(anything)` as a removing member.
+
+**Throws**  
+one or more parameters were not valid
+
+    new Enumerable([1, 2, 3]).removeAll().toArray();
+    // This returns []
+    
+    new Enumerable([1, 2, 3, 2]).removeAll(2).toArray();
+    // This returns [1, 3]
 
 ## union()
 
+**Returns** the new enumerable that has no duplicated with the members inside the specified array-like.
+
+**Accepts**  
+`(array-like)`.
+
+**Throws**  
+a parameter was not enumerable
+
+    new Enumerable([1, 2, 3]).union([1]).toArray();
+    // This returns [1, 2, 3]
+    
+    new Enumerable([1, 2, 3]).union([4]).toArray();
+    // This returns [1, 2, 3, 4]
+    
+    new Enumerable([1, 2, 3]).union([3, 4]).toArray();
+    // This returns [1, 2, 3, 4]
+
 ## intersect()
+
+**Returns** the new enumerable that has only members which present in the current enumerable and the specified array-like.
+
+**Accepts**  
+`(array-like)`.
+
+**Throws**  
+a parameter was not enumerable
+
+    new Enumerable([1, 2, 3]).intersect([1]).toArray();
+    // This returns [1]
+    
+    new Enumerable([1, 2, 3]).intersect([4]).toArray();
+    // This returns []
+    
+    new Enumerable([1, 2, 3]).intersect([3, 4]).toArray();
+    // This returns [3]
 
 ## difference()
 
+**Returns** the new enumerable that has only members which present in the current enumerable but the specified array-like.
+
+**Accepts**  
+`(array-like)`.
+
+**Throws**  
+a parameter was not enumerable
+
+    new Enumerable([1, 2, 3]).difference([1]).toArray();
+    // This returns [2, 3]
+    
+    new Enumerable([1, 2, 3]).difference([4]).toArray();
+    // This returns [1, 2, 3]
+    
+    new Enumerable([1, 2, 3]).difference([3, 4]).toArray();
+    // This returns [1, 2]
+
 ## reverse()
+
+**Returns** the new enumerable that has members in reversed order.
+
+**Accepts**  
+`()`.
+
+    new Enumerable([1, 2, 3]).reverse().toArray();
+    // This returns [3, 2, 1]
 
 ## sort()
 
+**Returns** the new enumerable that has members sorted by natural order.
+
+**Accepts**  
+`()`.
+
+**Throws**  
+one or more parameters were not valid
+
+    new Enumerable([3, 1, 2]).sort().toArray();
+    // This returns [1, 2, 3]
+
+**Sees**  
+[[sortBy()|Documentation#sortby]], in case of passing no parameter.
+
 ## sortBy()
+
+**Returns** the new enumerable that has only members which present in the current enumerable but the specified array-like.
+
+**Accepts**  
+`()`.  
+`(string)` as a name projector.  
+`(function)` as a value generator.
+
+**Throws**  
+a name projector was empty  
+one or more parameters were not valid
+
+    new Enumerable([3, 1, 2]).sortBy().toArray();
+    // This returns [1, 2, 3]
+    
+    new Enumerable([{ name: 'Tony' }, { name: 'Alex' }, { name: 'Josh' }]).sortBy('name').toArray();
+    // This returns [{ name: 'Alex' }, { name: 'Josh' }, { name: 'Tony' }]
+    
+    new Enumerable([{ name: 'Tony' }, { name: 'Alex' }, { name: 'Josh' }]).sortBy(function (x) { return x.name; }).toArray();
+    // This returns [{ name: 'Alex' }, { name: 'Josh' }, { name: 'Tony' }]
 
 ## groupBy()
 
@@ -644,7 +855,37 @@ Note that an index is zero-based.
 
 ## count()
 
+**Returns** a number of member in the current enumerable.
+
+**Accepts**  
+`()`.
+
+**Throws**  
+one or more parameters were not valid
+
+    new Enumerable([1, 2, 3]).count();
+    // This returns 3
+
+**Sees**  
+[[countBy()|Documentation#countby]], in case of passing no parameter.
+
 ## countBy()
+
+**Returns** a number of member in the current enumerable.
+
+**Accepts**  
+`()`.  
+`(anything)` as a counting value.
+`(function)` as a boolean generator.  
+
+    new Enumerable([1, 2, 3]).countBy();
+    // This returns 3
+    
+    new Enumerable([1, 2, 3]).countBy(2);
+    // This returns 1
+        
+    new Enumerable([1, 2, 3]).countBy(function (x) { return x === 2; });
+    // This returns 1
 
 ## min()
 
@@ -656,8 +897,8 @@ Note that an index is zero-based.
 `(function)` as a value generator.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).min();
     // This returns 1
@@ -670,7 +911,7 @@ One or more parameters were not valid.
 
 ## max()
 
-**Returns** a member that has maximum value. In case of an empty enumerable, returns `null`.
+**Returns** a member that has maximum value. If the current enumerable is empty, this will return `null`.
 
 **Accepts**  
 `()`.  
@@ -678,8 +919,8 @@ One or more parameters were not valid.
 `(function)` as a value generator.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).max();
     // This returns 3
@@ -692,7 +933,7 @@ One or more parameters were not valid.
 
 ## mod()
 
-**Returns** a member that appears most often. In case two or more members appear most often, returns the leftmost member that appears most often.
+**Returns** a member that appears most often. If two or more members appear most often, this will return the leftmost member that appeared most often.
 
 **Accepts**  
 `()`.  
@@ -700,8 +941,8 @@ One or more parameters were not valid.
 `(function)` as a value generator.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).mod();
     // This returns 1
@@ -725,8 +966,8 @@ One or more parameters were not valid.
 `(function)` as a value generator.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
     new Enumerable([1, 2, 3]).sum();
     // This returns 6
@@ -747,8 +988,8 @@ One or more parameters were not valid.
 `(function)` as a value generator.
 
 **Throws**  
-A name projector was empty.  
-One or more parameters were not valid.
+a name projector was empty.  
+one or more parameters were not valid.
 
 **Sees**  
 [[sum()|Documentation#sum]]  
@@ -765,7 +1006,7 @@ One or more parameters were not valid.
 
 ## norm()
 
-**Returns** the current enumerable that has undefined, null, empty string, white spaces, not a number (`NaN`), infinity number removed.
+**Returns** the new enumerable that has undefined, null, empty string, white spaces, not a number (`NaN`), infinity number removed.
 
 **Accepts**  
 `()`.  
@@ -773,7 +1014,7 @@ One or more parameters were not valid.
 `(function)` as a value generator.
 
 **Throws**  
-One or more parameters were not valid.
+one or more parameters were not valid.
 
 **Sees**  
 [[where()|Documentation#where]]
@@ -786,20 +1027,20 @@ One or more parameters were not valid.
 
 ## define()
 
-**Returns** nothing but attaches a user-defined function to all enumerable globally. If a function name was already existed, it would be overridden an existing function.
+**Returns** nothing but attaches a user-defined function to all enumerable globally. If a function name was already existed, this would overwrite an existing function.
 
 Calling `this` inside the specified function will give you the current enumerable.
 
-Following is internal variables you should know:  
+The followings are internal variables you should know:  
 `this._a` as an array refers to the array.  
 `this._m` as a boolean refers to the mutable state.  
-`this._s` as an object refers to the scope that passed as the last parameter of the constructor.
+`this._s` as an object refers to the scope that passed as the last parameter of the constructor (if any).
 
 **Accepts**  
 `(string, function)` as a function name and a function respectively
 
 **Throws**  
-One or more parameters were not valid.
+one or more parameters were not valid.
 
     Enumerable.define('increase', function (amount) {
         for (var index = 0; index < this._a.length; index--) {
