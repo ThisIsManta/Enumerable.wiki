@@ -616,7 +616,7 @@ one or more parameters were not valid
 
 **Returns** a new enumerable that zero or more members are replaced with a specified member for a specified time.
 
-*Accepts**  
+**Accepts**  
 `(anything, anything)` as a target member and a replacement.  
 `(function, anything)` as a value generator and a replacement.  
 `(anything, anything, number)` as a target member, a replacement and a number of replacing operation.  
@@ -635,7 +635,7 @@ one or more parameters were not valid
 
 **Returns** a new enumerable that a member is replaced with a specified member at a specified index.
 
-*Accepts**  
+**Accepts**  
 `(number, anything)` as a zero-based index and a replacement.
 
 **Throws**  
@@ -649,7 +649,7 @@ one or more parameters were not valid
 
 **Returns** the current enumerable that has a member added.
 
-*Accepts**  
+**Accepts**  
 `(anything)` as an adding member.  
 `(anything, number)` as an adding member and its zero-based index.
 
@@ -669,7 +669,7 @@ an index was out of range
 
 **Returns** the current enumerable that has one or more members added.
 
-*Accepts**  
+**Accepts**  
 `(array-like)` as adding members.  
 `(array-like, number)` as adding members and a start zero-based index.
 
