@@ -631,6 +631,20 @@ one or more parameters were not valid
     new Enumerable([1, 2, 2, 1, 3, 2]).replace(2, 4, 1).toArray();
     // This returns [1, 4, 2, 1, 3, 2]
 
+## replaceAt()
+
+**Returns** a new enumerable that a member is replaced with a specified member at a specified index.
+
+*Accepts**  
+`(number, anything)` as a zero-based index and a replacement.
+
+**Throws**  
+an index was out of range  
+one or more parameters were not valid
+
+    new Enumerable([1, 2, 3]).replaceAt(1, 4).toArray();
+    // This returns [1, 4, 3]
+
 ## add()
 
 **Returns** the current enumerable that has a member added.
@@ -851,7 +865,39 @@ one or more parameters were not valid
 
 ## groupBy()
 
+**Returns** an object of name-enumerable pairs.
+
+**Accepts**  
+`(string)` as a name projector.  
+`(function)` as a name generator.
+
+**Throws**  
+name was empty  
+one or more parameters were not valid
+
+    new Enumerable(['Tom', 'Tommy', 'Bob', 'Bobby']).groupBy('length');
+    // This returns { "3": new Enumerable(['Tom', 'Bob']), "5": new Enumerable(['Tommy', 'Bobby']) }
+    
+    new Enumerable(['Tom', 'Tommy', 'Bob', 'Bobby']).groupBy(function (x) { return x.charAt(0); });
+    // This returns { "B": new Enumerable(['Bob', 'Bobby']), "T": new Enumerable(['Tom', 'Tommy']) }
+
 ## joinBy()
+
+**Returns** the new enumerable that is created by combining the current enumerable with a specified enumerable. Either the current enumerable or a specified enumerable must have object as members.
+
+**Accepts**  
+`(array-like, function)` as another enumerable and a name projector.  
+`(array-like, function, boolean)` as another enumerable, a name projector and overwrite flag.
+
+**Throws**  
+name was empty  
+one or more parameters were not valid
+
+    new Enumerable([{ name: 'Tom' }, { name: 'Bob', age: 25 }]).joinBy([{ name: 'Tom', age: 18 }, { name: 'Bob', age: 26 }], 'name').toArray();
+    // This returns [{ name: 'Tom', age: 18 }, { name: 'Bob', age: 25 }]
+    
+    new Enumerable([{ name: 'Tom' }, { name: 'Bob', age: 25 }]).joinBy([{ name: 'Tom', age: 18 }, { name: 'Bob', age: 26 }], 'name', true).toArray();
+    // This returns [{ name: 'Tom', age: 18 }, { name: 'Bob', age: 26 }]
 
 ## count()
 
