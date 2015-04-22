@@ -22,7 +22,7 @@
 [[toArray|Documentation#toarray]]  
 [[toImmutableArray|Documentation#toimmutablearray]]  
 [[toObject|Documentation#toobject]]  
-[[tostring|Documentation#tostring]]  
+[[toString|Documentation#tostring]]  
 
 **Returns same old enumerable**  
 [[add|Documentation#add]]  
