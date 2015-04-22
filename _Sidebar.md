@@ -35,6 +35,7 @@
 [[removeAt|Documentation#removeat]]  
 [[removeRange|Documentation#removerange]]  
 [[replace|Documentation#replace]]  
+[[replaceAt|Documentation#replaceat]]  
 [[single|Documentation#single]]  
 [[singleOrNull|Documentation#singleornull]]  
 
