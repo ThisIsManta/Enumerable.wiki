@@ -1,4 +1,4 @@
-**Returns non-enumerable**  
+**Returns a non-enumerable**  
 [[all|Documentation#all]]  
 [[any|Documentation#any]]  
 [[avg|Documentation#avg]]  
