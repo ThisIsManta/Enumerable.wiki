@@ -103,7 +103,7 @@ Set the context of function for further use by putting a context object as the l
     console.log(a === e.toImmutableArray()) // true
 
 **Sees**  
-[[toArray()|Documentation#toarray]]
+[[toArray()|Home#toarray]]
 
 ## toString()
 
@@ -174,7 +174,7 @@ one or more parameters were not valid
 **Accepts** no parameter.
 
 **Sees**  
-[[toImmutableArray()|Documentation#toimmutablearray]]
+[[toImmutableArray()|Home#toimmutablearray]]
 
     var e = new Enumerable([1, 2, 3]);
     var z = e.clone();
@@ -209,8 +209,8 @@ one or more parameters were not valid.
 ## select()
 
 **Sees**  
-[[selectAll()|Documentation#selectall]], in case of passing only one parameter.  
-[[selectAny()|Documentation#selectany]], in case of passing two or more parameters.
+[[selectAll()|Home#selectall]], in case of passing only one parameter.  
+[[selectAny()|Home#selectany]], in case of passing two or more parameters.
 
 ## selectAll()
 
@@ -528,7 +528,7 @@ one or more parameters were not valid
 **Returns** `true` if and only if found one or more specified member. Otherwise, `false`.
 
 **Sees**  
-[[indexOf()|Documentation#indexof]]
+[[indexOf()|Home#indexof]]
 
 ## find()
 
@@ -547,7 +547,7 @@ one or more parameters were not valid
     // This returns null
 
 **Sees**  
-[[firstOrNull()|Documentation#firstornull]]
+[[firstOrNull()|Home#firstornull]]
 
 ## first()
 
@@ -883,7 +883,7 @@ one or more parameters were not valid
     // This returns [1, 2, 3]
 
 **Sees**  
-[[sortBy()|Documentation#sortby]], in case of passing no parameter.
+[[sortBy()|Home#sortby]], in case of passing no parameter.
 
 ## sortBy()
 
@@ -957,7 +957,7 @@ one or more parameters were not valid
     // This returns 3
 
 **Sees**  
-[[countBy()|Documentation#countby]], in case of passing no parameter.
+[[countBy()|Home#countby]], in case of passing no parameter.
 
 ## countBy()
 
@@ -1082,8 +1082,8 @@ a name projector was empty.
 one or more parameters were not valid.
 
 **Sees**  
-[[sum()|Documentation#sum]]  
-[[count()|Documentation#count]]
+[[sum()|Home#sum]]  
+[[count()|Home#count]]
 
     new Enumerable([1, 2, 3]).avg();
     // This returns 2
@@ -1107,7 +1107,7 @@ one or more parameters were not valid.
 one or more parameters were not valid.
 
 **Sees**  
-[[where()|Documentation#where]]
+[[where()|Home#where]]
 
     new Enumerable([1, undefined, null, 2, '', '    ', NaN, Infinity, 3]).norm().toArray();
     // This returns [1, 2, 3]
