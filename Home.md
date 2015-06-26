@@ -1115,6 +1115,55 @@ one or more parameters were not valid.
     new Enumerable([{ tall: 150 }, { tall: 160 }, { tall: null }, { tall: 170 }]).norm('tall').toArray();
     // This returns [{ tall: 150 }, { tall: 160 }, { tall: 170 }]
 
+## cast()
+
+**Returns** the new enumerable that contains only specified type.
+
+**Accepts**  
+`('string')`, `('number')`, `('array')` or `('object')` as a type.
+
+**Throws**  
+one or more parameters were not valid.
+
+    new Enumerable([1, undefined, null, 2, '', '    ', NaN, Infinity, 3]).cast('number').toArray();
+    // This returns [1, 2, Infinity, 3]
+
+**Notes**  
+For `number` type, this function will automatically convert the numeric string, such as `'123'`, to a number and it will discard `NaN` value.  
+For `object` type, this function will consider all arrays as the non-object.
+
+**Sees**  
+[[where()|Home#where]]
+
+## cross()
+
+**Returns** the new enumerable that contains a Cartesian product from the current enumerable and the given array. The current enumerable must be an _array of array_.
+
+**Accepts**  
+`(array-like)` as a multiplier array.
+
+**Throws**  
+one or more parameters were not valid.
+
+    new Enumerable([1, 2, 3]).cross([4, 5]).toArray();
+    // This returns [[1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]]
+    
+    new Enumerable([1, 2, 3]).cross([4, 5]).cross([6, 7]).toArray();
+    // This returns [[1, 4, 6], [1, 4, 7], [1, 5, 6], [1, 5, 7], [2, 4, 6], [2, 4, 7], [2, 5, 6], [2, 5, 7], [3, 4, 6], [3, 4, 7], [3, 5, 6], [3, 5, 7]]
+
+## assign()
+
+**Returns** the new enumerable that creates object(s) by using the given argument as the name list and the current enumerable as the value list. The current enumerable must be an _array of array_.
+
+**Accepts**  
+`(array of string)` as a name list.
+
+**Throws**  
+one or more parameters were not valid.
+
+    new Enumerable([1, 2], [3, 4]]).assign(['a', 'b']).toArray();
+    // This returns [{ a: 1, b: 4 }, { a: 3, b: 4 }]
+
 ## define()
 
 **Returns** nothing but attaches a user-defined function to all enumerable globally. If a function name was already existed, this would overwrite an existing function.
@@ -1123,8 +1172,9 @@ Calling `this` inside the specified function will give you the current enumerabl
 
 The followings are internal variables you should know:  
 `this._a` as an array refers to the array.  
-`this._m` as a boolean refers to the mutable state.  
+`this._m` as Boolean refers to the mutable state.  
 `this._s` as an object refers to the scope that passed as the last parameter of the constructor (if any).
+`this._x` as Boolean refers to the state whether the current enumerable is the product of `cross()` function or not.
 
 **Accepts**  
 `(string, function)` as a function name and a function respectively
