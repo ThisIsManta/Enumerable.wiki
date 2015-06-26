@@ -41,7 +41,10 @@
 [[singleOrNull|Home#singleornull]]  
 
 **Returns a new enumerable**  
+[[assign|Home#assign]]  
+[[cast|Home#cast]]  
 [[clone|Home#clone]]  
+[[cross|Home#cross]]  
 [[difference|Home#difference]]  
 [[distinct|Home#distinct]]  
 [[flatten|Home#flatten]]  
